@@ -28,6 +28,6 @@ BEGIN
 END|
 
 
-CALL insert_test_item_in_tree('test_fr','test_ro',14);
+CALL insert_test_item_in_tree('ti_ro','ti_fr',14);
 
 SHOW CREATE PROCEDURE insert_test_item_in_tree;
