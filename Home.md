@@ -19,6 +19,8 @@ DROP PROCEDURE afficher_nodes;
 CALL afficher_nodes(@nb);
 SELECT @nb
 
+### insertion
+
 DROP PROCEDURE if exists insert_test_item_in_tree|
 
 CREATE PROCEDURE insert_test_item_in_tree(IN ti_ro VARCHAR(100) CHARSET utf8, IN ti_fr VARCHAR(100) CHARSET utf8, IN ti_parent_id INT)
@@ -31,3 +33,11 @@ END|
 CALL insert_test_item_in_tree('ti_ro','ti_fr',14);
 
 SHOW CREATE PROCEDURE insert_test_item_in_tree;
+
+### suppression item
+
+CREATE PROCEDURE delete_test_item(IN param_test_item_id int) 
+BEGIN 
+delete from test_items where id=param_test_item_id;
+delete from nodes where test_item_id=param_test_item_id;
+END|
