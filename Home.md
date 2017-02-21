@@ -6,15 +6,20 @@ SELECT * FROM nodes WHERE  `name_fr` LIKE  '%Leçon%'
 
 
 
-## proc stock
+## Procédures stockées
+
+### Création
 
 CREATE PROCEDURE afficher_nodes(OUT nb INT)
 BEGIN
     SELECT count(*) INTO nb FROM nodes;
 END|
 
+### Suppression
 
 DROP PROCEDURE afficher_nodes;
+
+### Appel et affichage du paramètre de sortie
 
 CALL afficher_nodes(@nb);
 SELECT @nb
